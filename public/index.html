@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validador de Cédula RD - Módulo 10</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 480px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      background-color: #f9fafb;
+      color: #111827;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    form { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    input {
+      flex: 1;
+      padding: 0.65rem;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+    button {
+      padding: 0.65rem 1.1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+    }
+    button:hover { background-color: #1d4ed8; }
+    .resultado {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .valida { background: #e6f4ea; color: #137333; border: 1px solid #ceead6; }
+    .invalida { background: #fce8e6; color: #c5221f; border: 1px solid #fad2cf; }
+  </style>
+</head>
+<body>
+  <h1>Validador de Cédula (Módulo 10)</h1>
+  <p>Ingrese una cédula dominicana con o sin guiones.</p>
+
+  <form id="formCedula">
+    <input id="cedulaInput" type="text" placeholder="Ej. 001-0000000-0" maxlength="13" required />
+    <button type="submit">Validar</button>
+  </form>
+
+  <div id="resultado" class="resultado" hidden></div>
+
+  <script>
+    const form = document.getElementById("formCedula");
+    const input = document.getElementById("cedulaInput");
+    const resultadoBox = document.getElementById("resultado");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const resp = await fetch("/api/validar-cedula", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cedula: input.value.trim() })
+        });
+        const data = await resp.json();
+
+        resultadoBox.hidden = false;
+        resultadoBox.textContent = data.mensaje;
+        resultadoBox.className = `resultado ${data.valida ? "valida" : "invalida"}`;
+      } catch (err) {
+        resultadoBox.hidden = false;
+        resultadoBox.textContent = "Error al conectar con el servidor.";
+        resultadoBox.className = "resultado invalida";
+      }
+    });
+  </script>
+</body>
+</html>

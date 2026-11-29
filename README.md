@@ -1,41 +1,35 @@
 # Validador de Cédula Dominicana (Módulo 10)
 
-Servicio web desarrollado en Node.js y Express para validar números de cédula de identidad y electoral de República Dominicana mediante el algoritmo del **Módulo 10 (Luhn)**.
+Aplicación web desarrollada con **HTML5**, **CSS3** y **JavaScript modular (ES Modules)** para validar números de cédula de identidad y electoral de República Dominicana mediante el algoritmo del **Módulo 10 (Luhn)**.
 
-## Requisitos
-- [Node.js](https://nodejs.org/) (v16 o superior)
+## Estructura del proyecto
 
-## Instalación y ejecución
+```text
+validador-cedula-rd/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
+├── public/
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── app.js
+│   │   └── validator.js
+│   └── index.html
+├── .gitignore
+└── README.md
+```
 
-1. Instalar dependencias:
-   ```bash
-   npm install
-   ```
+## Funcionamiento del Módulo 10
 
-2. Iniciar el servidor:
-   ```bash
-   npm start
-   ```
+1. Se eliminan guiones y espacios y se verifica que la entrada tenga **11 dígitos**.
+2. Los primeros 10 dígitos se multiplican alternadamente por `1` y `2`.
+3. Si algún resultado es mayor que `9`, se le resta `9` (suma de sus dígitos).
+4. Se suman los 10 resultados y se calcula `(10 - (suma % 10)) % 10`.
+5. Si el valor obtenido coincide con el 11.º dígito, la cédula es válida.
 
-3. Abrir en el navegador:
-   `http://localhost:3000`
+## Despliegue en GitHub Pages
 
-## Endpoint de API
-
-- **URL:** `POST /api/validar-cedula`
-- **Cuerpo JSON:**
-  ```json
-  {
-    "cedula": "001-0000000-0"
-  }
-  ```
-- **Respuesta:**
-  ```json
-  {
-    "cedula": "00100000000",
-    "valida": false,
-    "digitoVerificadorCalculado": 9,
-    "digitoVerificadorIngresado": 0,
-    "mensaje": "La cédula es INVÁLIDA según el algoritmo del módulo 10."
-  }
-  ```
+1. Subir el proyecto a la rama `main` de GitHub.
+2. En el repositorio, ir a **Settings > Pages > Build and deployment > Source** y elegir **GitHub Actions**.
+3. El flujo `.github/workflows/deploy-pages.yml` publicará automáticamente la carpeta `public/`.
